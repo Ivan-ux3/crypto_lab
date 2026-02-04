@@ -1,0 +1,151 @@
+body {
+  margin: 0;
+  background: black;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.scene {
+  width: 100vw;
+  height: 100vh;
+  background-image: url("/images/cena.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -10%) scale(0.85);
+  width: 320px;
+  background: rgba(5, 5, 10, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 16px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  filter: blur(4px);
+  transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
+}
+
+.panel.active {
+  opacity: 1;
+  transform: translate(-50%, -10%) scale(1);
+  filter: blur(0);
+}
+
+.panel h2 {
+  margin-top: 0;
+  text-align: center;
+  font-weight: normal;
+}
+
+.panel textarea,
+.panel select,
+.panel button,
+.panel input,
+.panel .result {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  padding: 8px;
+  background: rgba(15, 15, 25, 0.9);
+  color: #eaeaea;
+  border: 1px solid #333;
+  border-radius: 4px;
+}
+
+.panel textarea {
+  resize: none;
+  height: 60px;
+}
+
+.panel input[type="number"] {
+  appearance: textfield;
+}
+
+.panel input[type="number"]::-webkit-inner-spin-button,
+.panel input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.panel button {
+  cursor: pointer;
+}
+
+.panel button:hover {
+  background: rgba(30, 30, 60, 0.9);
+}
+
+.result {
+  max-height: 120px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  background: rgba(10, 10, 20, 0.95);
+}
+
+.result::-webkit-scrollbar {
+  width: 6px;
+}
+
+.result::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 255, 0.4);
+  border-radius: 4px;
+}
+
+.result::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hint {
+  font-size: 0.8rem;
+  text-align: center;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.sigil {
+  cursor: pointer;
+  background: radial-gradient(circle, #222 0%, #000 70%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ccc;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.9),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.sigil:hover {
+  color: white;
+  box-shadow: 0 0 30px rgba(150, 150, 255, 0.4),
+    inset 0 0 30px rgba(255, 255, 255, 0.08);
+}
+
+.plate-button {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 40px;
+  border-radius: 6px;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(25, 25, 40, 0.85),
+    rgba(10, 10, 20, 0.9)
+  );
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.9),
+    inset 0 0 10px rgba(255, 255, 255, 0.05);
+  z-index: 5;
+}
